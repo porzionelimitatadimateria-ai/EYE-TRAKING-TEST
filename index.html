@@ -65,6 +65,8 @@ function startEyeTracking() {
             .setRegression("ridge")
             .applyKalmanFilter(true)
             .begin();
+
+    // Mostra webcam per debug (opzionale)
     webgazer.showVideo(true); 
     webgazer.showFaceOverlay(true); 
     webgazer.showFaceFeedbackBox(true);
@@ -72,15 +74,15 @@ function startEyeTracking() {
 
     // Pallino blu in movimento (calibrazione)
     const calibInterval = setInterval(() => {
-        const x = window.innerWidth/2 + Math.cos(t)*200;
-        const y = window.innerHeight/2 + Math.sin(t*0.7)*150;
+        const x = window.innerWidth/2 + Math.cos(t)*250;
+        const y = window.innerHeight/2 + Math.sin(t*0.7)*200;
         calibDot.style.left = x + "px";
         calibDot.style.top = y + "px";
         webgazer.recordScreenPosition(x, y, "move");
-        t += 0.05;
+        t += 0.03; // muove lentamente per registrare meglio
     }, 30);
 
-    // Dopo 20 secondi termina calibrazione
+    // Dopo 40 secondi termina calibrazione
     setTimeout(()=>{
         clearInterval(calibInterval);
         calibDot.style.display = "none";
@@ -94,7 +96,7 @@ function startEyeTracking() {
             eyeDot.style.left = data.x + "px";
             eyeDot.style.top = data.y + "px";
         });
-    },20000);
+    },40000); // calibrazione più lunga
 }
 </script>
 
